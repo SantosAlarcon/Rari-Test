@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: 'rari-test'
+    runtime: node
+    env: node
+    plan: free
+    buildCommand: '{{INSTALL_COMMAND}}'
+    startCommand: 'bun start'
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: RUST_LOG
+        value: info
